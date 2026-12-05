@@ -1,0 +1,44 @@
+{% extends "blog/base.html" %}
+{% block title %}{{ article.title }} · zu1_DjangoBlog{% endblock %}
+
+{% block content %}
+  <article class="card">
+    <h2>{{ article.title }}</h2>
+    <div class="meta">
+      {{ article.author|default:"匿名" }} ·
+      {{ article.published_at|date:"Y-m-d H:i" }} ·
+      {% if article.category %}{{ article.category.name }} · {% endif %}
+      阅读 {{ article.view_count }}
+    </div>
+    <div style="margin-top:12px">
+      {% for t in article.tags.all %}<span class="tag">{{ t.name }}</span>{% endfor %}
+    </div>
+    <div style="margin-top:16px">{{ article.body|linebreaks }}</div>
+  </article>
+
+  <section class="card">
+    <h3 style="margin-top:0">评论（{{ comments|length }}）</h3>
+    {% for c in comments %}
+      <div class="comment">
+        <div class="who">{{ c.author|default:"匿名" }}</div>
+        <div class="meta">{{ c.created_at|date:"Y-m-d H:i" }}</div>
+        <div>{{ c.body|linebreaks }}</div>
+        {% for reply in c.replies.all %}
+          <div style="margin-left:20px;padding-left:12px;border-left:2px solid #d0d7de">
+            <div class="who">{{ reply.author|default:"匿名" }} 回复</div>
+            <div>{{ reply.body|linebreaks }}</div>
+          </div>
+        {% endfor %}
+      </div>
+    {% empty %}
+      <p class="meta">还没有评论。</p>
+    {% endfor %}
+
+    <form method="post" action="{% url 'blog:comment_create' article.slug %}">
+      {% csrf_token %}
+      {{ form.body.errors }}
+      {{ form.body }}
+      <button class="btn" type="submit">发表评论</button>
+    </form>
+  </section>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}zu1_DjangoBlog{% endblock %}</title>
+  <style>
+    :root { --fg:#1f2328; --muted:#656d76; --line:#d0d7de; --accent:#0969da; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;
+           color:var(--fg); background:#f6f8fa; line-height:1.7; }
+    header { background:#fff; border-bottom:1px solid var(--line); }
+    .wrap { max-width:860px; margin:0 auto; padding:0 20px; }
+    header .wrap { display:flex; align-items:center; gap:20px; height:56px; }
+    header a.brand { font-weight:700; font-size:18px; color:var(--fg); text-decoration:none; }
+    header nav a { color:var(--muted); text-decoration:none; margin-right:14px; font-size:14px; }
+    header nav a:hover { color:var(--accent); }
+    main { padding:28px 0 48px; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:8px;
+            padding:20px 22px; margin-bottom:16px; }
+    .card h2 { margin:0 0 6px; font-size:20px; }
+    .meta { color:var(--muted); font-size:13px; }
+    .tag { display:inline-block; font-size:12px; background:#ddf4ff; color:#0969da;
+           border-radius:12px; padding:1px 9px; margin-right:6px; text-decoration:none; }
+    .empty { color:var(--muted); text-align:center; padding:40px 0; }
+    .searchbar { display:flex; gap:8px; margin-bottom:18px; }
+    .searchbar input[type=text] { flex:1; padding:8px 10px; border:1px solid var(--line);
+                                  border-radius:6px; font-size:14px; }
+    .searchbar button { padding:8px 16px; border:1px solid var(--line); background:#f6f8fa;
+                        border-radius:6px; cursor:pointer; }
+    .comment { border-top:1px solid var(--line); padding:12px 0; }
+    .comment .who { font-weight:600; font-size:14px; }
+    textarea { width:100%; padding:8px 10px; border:1px solid var(--line);
+               border-radius:6px; font-size:14px; font-family:inherit; }
+    .btn { margin-top:8px; padding:8px 16px; background:var(--accent); color:#fff;
+           border:none; border-radius:6px; cursor:pointer; }
+    .errorlist { color:#cf222e; font-size:13px; margin:4px 0; padding-left:18px; }
+    footer { color:var(--muted); font-size:13px; text-align:center; padding:24px 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="{% url 'blog:article_list' %}">zu1_DjangoBlog</a>
+      <nav>
+        <a href="{% url 'blog:article_list' %}">首页</a>
+        {% if user.is_authenticated %}
+          <a href="/admin/">后台</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    {% block content %}{% endblock %}
+  </main>
+  <footer>第 1 组 · 《软件工程及方法学》T03 大作业 · DjangoBlog 二次开发</footer>
+</body>
+</html>
