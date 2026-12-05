@@ -1,0 +1,40 @@
+{% extends "blog/base.html" %}
+{% block title %}首页 · zu1_DjangoBlog{% endblock %}
+
+{% block content %}
+  <form class="searchbar" method="get" action="{% url 'blog:article_list' %}">
+    <input type="text" name="q" value="{{ keyword }}" placeholder="搜索标题、摘要或正文…">
+    <button type="submit">搜索</button>
+  </form>
+
+  <div class="card">
+    <strong>分类：</strong>
+    <a class="tag" href="{% url 'blog:article_list' %}">全部</a>
+    {% for c in categories %}
+      <a class="tag" href="{% url 'blog:article_list' %}?category={{ c.slug }}">{{ c.name }}（{{ c.article_count }}）</a>
+    {% endfor %}
+    <div style="margin-top:10px">
+      <strong>标签：</strong>
+      {% for t in tags %}
+        <span class="tag">{{ t.name }}（{{ t.article_count }}）</span>
+      {% empty %}
+        <span class="meta">暂无标签</span>
+      {% endfor %}
+    </div>
+  </div>
+
+  {% for article in articles %}
+    <article class="card">
+      <h2><a href="{{ article.get_absolute_url }}" style="color:inherit;text-decoration:none">{{ article.title }}</a></h2>
+      <div class="meta">
+        {{ article.author|default:"匿名" }} ·
+        {{ article.published_at|date:"Y-m-d H:i" }} ·
+        {% if article.category %}{{ article.category.name }} · {% endif %}
+        阅读 {{ article.view_count }}
+      </div>
+      {% if article.summary %}<p>{{ article.summary }}</p>{% endif %}
+    </article>
+  {% empty %}
+    <div class="card empty">暂无已发布文章。</div>
+  {% endfor %}
+{% endblock %}
