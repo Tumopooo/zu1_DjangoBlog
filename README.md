@@ -104,3 +104,4 @@ zu1_DjangoBlog/
 | [doc/协同开发规范.md](doc/协同开发规范.md) | 第五章：日常循环、提交说明规范、.gitignore |
 | [doc/DjangoBlog-model-analysis.md](doc/DjangoBlog-model-analysis.md) | DjangoBlog 数据模型分析（类图见同名 .drawio） |
 | [doc/实验完成情况记录表.xlsx](doc/实验完成情况记录表.xlsx) | 全周期实验任务完成情况汇总表 |
+| [doc/大作业-自评报告-第1组.docx](doc/大作业-自评报告-第1组.docx) | 第 11 周提交的《开源软件大作业项目自评报告》定稿 |
