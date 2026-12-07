@@ -110,3 +110,4 @@ zu1_DjangoBlog/
 | [doc/维护报告.md](doc/维护报告.md) | 第 9–10 周：优化、测试与维护计划 |
 | [doc/实验完成情况记录表.xlsx](doc/实验完成情况记录表.xlsx) | 全周期实验任务完成情况汇总表 |
 | [doc/大作业-自评报告-第1组.docx](doc/大作业-自评报告-第1组.docx) | 第 11 周提交的《开源软件大作业项目自评报告》定稿 |
+| [doc/videos/演示视频-zu1_DjangoBlog.mp4](doc/videos/演示视频-zu1_DjangoBlog.mp4) | 第 9–10 周演示视频（2 分 12 秒） |
